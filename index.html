@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Combo Analyser</title>
+<meta name="claude:search" content="A food combo analyser. Paste any meal or food pairing and an AI rates how delicious it is and how nutritious it is, with scores out of 10, estimated calories and macros, and a tip to improve it. Mobile-friendly meal rating and food pairing checker with Nigerian food examples.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#1d1b18;--mute:#6b665e;--line:#e7e1d6;--acc:#d9531e;--accink:#fff;--good:#2f8f4e;--mid:#c58f10;--bad:#c9402f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171512;--card:#211e1a;--ink:#f3eee6;--mute:#a39d92;--line:#35302a;--acc:#ff7a45;--accink:#1a1209;--good:#5cc47c;--mid:#e8bb48;--bad:#ef6b5a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171512;--card:#211e1a;--ink:#f3eee6;--mute:#a39d92;--line:#35302a;--acc:#ff7a45;--accink:#1a1209;--good:#5cc47c;--mid:#e8bb48;--bad:#ef6b5a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:27px;margin:6px 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 16px}
+textarea{width:100%;box-sizing:border-box;min-height:92px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+#go{width:100%;border:0;border-radius:12px;padding:14px;background:var(--acc);color:var(--accink);font:inherit;font-weight:650;cursor:pointer}
+#go:disabled{opacity:.6;cursor:wait}
+#msg{margin:12px 0 0;color:var(--bad);min-height:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+.title{font-size:20px;font-weight:650;margin:18px 0 0}
+.bigs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.bt{font-size:13px;color:var(--mute)}
+.num{font-size:44px;font-weight:700;line-height:1.1}
+.num small{font-size:16px;color:var(--mute);font-weight:500}
+.bl{font-weight:600}
+.bar{display:grid;grid-template-columns:82px 1fr 34px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px}
+.bv{text-align:right;color:var(--mute)}
+.why{margin:10px 0 0;color:var(--mute);font-size:15px}
+.macros{font-weight:600;margin:0 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row small{display:block;color:var(--mute)}
+.tip{border-color:var(--acc)}
+.fine{color:var(--mute);font-size:13px;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Food Combo Analyser</h1>
+  <p class="sub">Paste any meal or food pairing. Get a deliciousness score and a nutrition score.</p>
+  <textarea id="in" placeholder="e.g. Jollof rice, fried plantain and grilled chicken"></textarea>
+  <div class="chips" id="chips"></div>
+  <button id="go">Analyse combo</button>
+  <p id="msg" role="alert"></p>
+  <div id="out"></div>
+  <p class="fine">Scores come from an AI’s estimates of typical portions. Use them for fun and rough guidance, not as medical or dietary advice.</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var EX=["Jollof rice, fried plantain and grilled chicken","Egusi soup with pounded yam","Akara and pap","Beans and dodo with zobo","Indomie with egg and sardine","Yam and garden egg sauce"];
+var GROUPS=["staple","protein","veg_fruit","fat"];
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function cl(x){return Math.max(0,Math.min(10,Number(x)||0))}
+function col(v){return v>=7?"var(--good)":v>=5?"var(--mid)":"var(--bad)"}
+function lab(v){return v>=8?"Excellent":v>=6.5?"Good":v>=5?"Okay":"Needs work"}
+function rng(v,lo,hi,tol){return v>=lo&&v<=hi?1:Math.max(0,1-(v<lo?lo-v:v-hi)/tol)}
+function msg(t){$("msg").textContent=t}
+
+function compute(items){
+  var s=function(k){return items.reduce(function(a,i){return a+(Number(i[k])||0)},0)};
+  var kcal=s("kcal"),p=s("protein_g"),c=s("carbs_g"),f=s("fat_g"),fi=s("fibre_g"),k=kcal>0?kcal:1;
+  var bal=(rng(p*4/k*100,12,30,15)+rng(c*4/k*100,40,60,25)+rng(f*9/k*100,20,35,20))/3*10;
+  var fib=Math.min(fi/8,1)*10;
+  var n=new Set(items.map(function(i){return i.group}).filter(function(g){return GROUPS.indexOf(g)>-1})).size;
+  var vari=Math.min(n,3)/3*10;
+  var en=rng(kcal,350,850,400)*10;
+  return{kcal:kcal,p:p,c:c,f:f,fi:fi,parts:[["Balance",bal],["Fibre",fib],["Variety",vari],["Energy fit",en]],total:(bal*3+fib*2+vari*3+en)/9};
+}
+
+function bar(name,v){
+  var r=el("div","bar");r.appendChild(el("span",null,name));
+  var t=el("div","track"),f=el("div","fill");f.style.width=(v*10)+"%";f.style.background=col(v);t.appendChild(f);
+  r.appendChild(t);r.appendChild(el("span","bv",v.toFixed(1)));return r;
+}
+function big(title,v){
+  var d=el("div","big");d.appendChild(el("div","bt",title));
+  var n=el("div","num",v.toFixed(1));n.style.color=col(v);n.appendChild(el("small",null,"/10"));
+  d.appendChild(n);d.appendChild(el("div","bl",lab(v)));return d;
+}
+function card(h,cls){var c=el("div","card"+(cls?" "+cls:""));c.appendChild(el("h2",null,h));return c}
+
+function render(d){
+  var items=d.items.filter(function(i){return i&&i.name});
+  var m=compute(items);
+  var fl=cl(d.flavour),tx=cl(d.texture),hm=cl(d.harmony),del=(fl+tx+hm)/3;
+  var out=$("out");out.textContent="";
+  out.appendChild(el("div","title",String(d.title||$("in").value)));
+  var bigs=el("div","bigs");bigs.appendChild(big("Deliciousness",del));bigs.appendChild(big("Nutrition",m.total));out.appendChild(bigs);
+
+  var c1=card("Why it tastes this way");
+  c1.appendChild(bar("Flavour",fl));c1.appendChild(bar("Texture",tx));c1.appendChild(bar("Harmony",hm));
+  if(d.delicious_why)c1.appendChild(el("p","why",String(d.delicious_why)));
+  out.appendChild(c1);
+
+  var c2=card("Nutrition breakdown");
+  c2.appendChild(el("p","macros","≈ "+Math.round(m.kcal)+" kcal · Protein "+Math.round(m.p)+" g · Carbs "+Math.round(m.c)+" g · Fat "+Math.round(m.f)+" g · Fibre "+Math.round(m.fi)+" g"));
+  m.parts.forEach(function(p){c2.appendChild(bar(p[0],p[1]))});
+  if(d.nutrition_note)c2.appendChild(el("p","why",String(d.nutrition_note)));
+  if(Array.isArray(d.micro)&&d.micro.length){var tg=el("div","tags");d.micro.slice(0,3).forEach(function(x){tg.appendChild(el("span","tag",String(x)))});c2.appendChild(tg)}
+  out.appendChild(c2);
+
+  var c3=card("What’s in it");
+  items.forEach(function(i){
+    var r=el("div","row"),l=el("div");l.appendChild(document.createTextNode(String(i.name)));
+    if(i.portion)l.appendChild(el("small",null,String(i.portion)));
+    r.appendChild(l);r.appendChild(el("div",null,Math.round(Number(i.kcal)||0)+" kcal"));c3.appendChild(r);
+  });
+  out.appendChild(c3);
+
+  if(d.tip){var c4=card("Make it better","tip");c4.appendChild(el("div",null,String(d.tip)));out.appendChild(c4)}
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function run(){
+  var t=$("in").value.trim();
+  if(!t){$("in").focus();return}
+  var btn=$("go");btn.disabled=true;btn.textContent="Analysing…";msg("");
+  try{
+    var r=await fetch("/api/analyse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})});
+    var d=await r.json();
+    if(!r.ok){msg(d.error||"Something went wrong. Try again.");return}
+    if(d.error){msg("That doesn’t look like food: "+d.error);return}
+    if(!Array.isArray(d.items)||!d.items.length)throw new Error("bad");
+    render(d);
+  }catch(e){
+    msg("Couldn’t reach the server or read the result. Check your connection and try again.");
+  }finally{btn.disabled=false;btn.textContent="Analyse combo"}
+}
+
+EX.forEach(function(x){
+  var b=el("button","chip",x);b.type="button";
+  b.addEventListener("click",function(){$("in").value=x;run()});
+  $("chips").appendChild(b);
+});
+$("go").addEventListener("click",run);
+})();
+</script>
+</body>
+</html>
