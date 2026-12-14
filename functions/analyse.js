@@ -45,8 +45,8 @@ exports.handler = async function (event) {
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       signal: ctl.signal,
       body: JSON.stringify({
-        contents: [{ parts: [{ text: buildPrompt(text, style, size, extra, sides) }] }],
-        generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2500, temperature: 0.4 }
+        contents: [{ parts: [{ text: text: "Reply with only the word OK." }] }],
+        generationConfig: { responseMimeType: "application/json", maxOutputTokens: 20, temperature: 0.4 }
       })
     });
     // check if gemini was responding 
