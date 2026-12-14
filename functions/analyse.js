@@ -45,7 +45,7 @@ exports.handler = async function (event) {
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       signal: ctl.signal,
       body: JSON.stringify({
-        contents: [{ parts: [{ text: text: "Reply with only the word OK." }] }],
+        contents: [{ parts: [{ text:  "Reply with only the word OK." }] }],
         generationConfig: { responseMimeType: "application/json", maxOutputTokens: 20, temperature: 0.4 }
       })
     });
