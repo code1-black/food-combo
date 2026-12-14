@@ -3,149 +3,425 @@
 <head>
 <meta charset="utf-8">
 <title>Food Combo Analyser</title>
-<meta name="claude:search" content="A food combo analyser. Paste any meal or food pairing and an AI rates how delicious it is and how nutritious it is, with scores out of 10, estimated calories and macros, and a tip to improve it. Mobile-friendly meal rating and food pairing checker with Nigerian food examples.">
+<meta name="claude:search" content="A futuristic food combo analyser. Paste any meal, add side dishes, choose how it is served (plate, bowl, takeaway) and portion size, and get deliciousness and nutrition scores out of 10 with the reasoning and statistics behind each score, estimated calories and macros, an illustrated plate preview and a tip to improve it. Black, green and red mobile-first meal rating app with Nigerian food examples.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--ink:#1d1b18;--mute:#6b665e;--line:#e7e1d6;--acc:#d9531e;--accink:#fff;--good:#2f8f4e;--mid:#c58f10;--bad:#c9402f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171512;--card:#211e1a;--ink:#f3eee6;--mute:#a39d92;--line:#35302a;--acc:#ff7a45;--accink:#1a1209;--good:#5cc47c;--mid:#e8bb48;--bad:#ef6b5a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171512;--card:#211e1a;--ink:#f3eee6;--mute:#a39d92;--line:#35302a;--acc:#ff7a45;--accink:#1a1209;--good:#5cc47c;--mid:#e8bb48;--bad:#ef6b5a;color-scheme:dark}
+:root{--bg:#050605;--ink:#f1f5f2;--mute:#8a998f;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.12);--a1:#00e676;--a2:#00a152;--a3:#ff3b4e;--b1:#00e676;--b2:#00c853;--good:#00e676;--mid:#c6f432;--bad:#ff3b4e;--orb:.3;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:27px;margin:6px 0 4px;letter-spacing:-.02em}
-.sub{color:var(--mute);margin:0 0 16px}
-textarea{width:100%;box-sizing:border-box;min-height:92px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;resize:vertical}
-textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
-#go{width:100%;border:0;border-radius:12px;padding:14px;background:var(--acc);color:var(--accink);font:inherit;font-weight:650;cursor:pointer}
-#go:disabled{opacity:.6;cursor:wait}
-#msg{margin:12px 0 0;color:var(--bad);min-height:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
-.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
-.title{font-size:20px;font-weight:650;margin:18px 0 0}
-.bigs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.big{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.bt{font-size:13px;color:var(--mute)}
-.num{font-size:44px;font-weight:700;line-height:1.1}
-.num small{font-size:16px;color:var(--mute);font-weight:500}
-.bl{font-weight:600}
-.bar{display:grid;grid-template-columns:82px 1fr 34px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--orb);background:radial-gradient(520px 420px at 8% -4%,var(--a1),transparent 70%),radial-gradient(480px 400px at 100% 24%,var(--a3),transparent 70%),radial-gradient(540px 440px at 40% 108%,var(--a2),transparent 70%)}
+main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.logo{width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--a1),var(--a3));box-shadow:0 0 14px var(--a1)}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:10px 0 6px;letter-spacing:-.03em;background:linear-gradient(90deg,var(--a1),#8dffb8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:0 0 18px}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.in{padding:16px}
+.gl{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+.gl:first-child{margin-top:0}
+textarea,input{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+textarea{min-height:88px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--a1);outline-offset:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--a3)}
+.seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mute);padding:9px 6px;border-radius:10px;font:inherit;cursor:pointer;transition:background .2s,color .2s}
+.seg button.on{background:linear-gradient(135deg,var(--b1),var(--b2));color:#04120a;font-weight:700;box-shadow:0 4px 16px rgba(0,230,118,.35)}
+#note{margin-top:10px}
+#go{width:100%;margin-top:16px;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:700;font-size:17px;color:#04120a;cursor:pointer;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 8px 28px rgba(0,230,118,.35)}
+#go:disabled{opacity:.65;cursor:wait}
+#msg{margin:12px 0 0;color:var(--bad)}
+.title{font-size:22px;font-weight:700;margin:26px 0 2px;letter-spacing:-.01em}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13px;color:var(--mute);background:var(--card)}
+.hero{display:grid;gap:14px;margin-top:14px}
+@media(min-width:640px){.hero{grid-template-columns:1fr 1fr}}
+.pcard{padding:14px;text-align:center}
+.pcard svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+.cap{font-size:12px;color:var(--mute);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin-top:10px;font-size:13px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.scores{padding:18px 10px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.rings{display:flex;justify-content:space-around}
+.ring{position:relative;width:128px}
+.ring svg{display:block;width:100%}
+.ring circle:nth-child(2){transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.rc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}
+.rc b{font-size:28px}
+.rc small{color:var(--mute);font-size:12px}
+.ov{text-align:center;font-weight:650}
+.ov span{color:var(--a1);font-size:19px}
+.card{padding:16px;margin-top:14px}
+.card h2{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.bar{display:grid;grid-template-columns:84px 1fr 34px;align-items:center;gap:8px;margin:7px 0;font-size:14px}
 .track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
-.fill{height:100%;border-radius:99px}
+.fill{height:100%;border-radius:99px;box-shadow:0 0 10px currentColor}
 .bv{text-align:right;color:var(--mute)}
 .why{margin:10px 0 0;color:var(--mute);font-size:15px}
-.macros{font-weight:600;margin:0 0 8px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tag{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin-bottom:10px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;background:var(--card)}
+.tile b{display:block;font-size:19px}
+.tile small{color:var(--mute);font-size:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:13px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
 .row small{display:block;color:var(--mute)}
-.tip{border-color:var(--acc)}
-.fine{color:var(--mute);font-size:13px;margin-top:16px}
+.tip{border-color:var(--a3);box-shadow:0 0 24px rgba(255,59,78,.22)}
+.fine{color:var(--mute);font-size:13px;margin-top:18px}
+.gls{color:var(--a3)}
+.sidein{border-color:var(--a3);box-shadow:inset 3px 0 0 var(--a3)}
+.sides{margin-top:8px}
+.sides .chip{font-size:13px;padding:5px 11px;border-style:dashed}
+.sides .chip.on{background:var(--a3);border-color:var(--a3);border-style:solid;color:#fff}
+.fm{margin:0 0 8px;color:var(--mute);font-size:14px}
+.ev{margin:-2px 0 8px;color:var(--mute);font-size:13px}
+.sh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px;font-weight:600}
+.chk{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.chk .ic{font-weight:700}
+.chk b{display:block;font-size:14px}
+.chk small{color:var(--mute);font-size:13px}
+.mini{height:5px;border-radius:9px;background:var(--line);margin:6px 0 2px;overflow:hidden}
+.mini u{display:block;height:100%;background:var(--a1)}
+.fact{border-color:var(--a1)}
+.try{margin-top:10px;width:100%;border:1px solid var(--a3);background:transparent;color:var(--ink);border-radius:12px;padding:10px;font:inherit;cursor:pointer}
+.try:hover{background:var(--a3);color:#fff}
+.delta{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-weight:650;font-size:14px}
+.scores .pill{align-self:center}
+.act{display:flex;gap:10px;margin-top:16px}
+.act #go{margin-top:0;width:auto;flex:1}
+#clr{border:1px solid var(--a3);background:transparent;color:var(--ink);border-radius:16px;padding:0 20px;font:inherit;font-weight:600;cursor:pointer}
+#clr:hover{background:var(--a3);color:#fff}
+#go:active,#clr:active,.sc:active,.again:active{transform:scale(.97)}
+.ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.ch span{font-weight:700;font-size:19px}
+.ch b{font-size:22px}
+.scs{display:flex;gap:8px;flex-wrap:wrap}
+.sc{flex:1;min-width:70px;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 6px;font:inherit;cursor:pointer;transition:transform .15s,border-color .2s}
+.sc b{font-size:19px}
+.sc small{color:var(--mute);font-size:12px}
+.sc.on{border-color:var(--a1);box-shadow:0 0 14px rgba(0,230,118,.25)}
+.rwhy{margin:12px 0 0;min-height:48px;font-size:15px}
+.sp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.stat{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--card)}
+details{margin-top:12px}
+.card>details:first-child{margin-top:0}
+summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--card)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";transition:transform .2s}
+details[open]>summary::after{transform:rotate(180deg)}
+details[open]>summary{margin-bottom:10px}
+.factline{margin:16px 2px 0;color:var(--mute);font-size:14px}
+.again{display:block;width:100%;margin-top:18px;border:1px solid var(--a1);background:transparent;color:var(--a1);border-radius:16px;padding:13px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:transform .15s}
+.again:hover{background:var(--a1);color:#04120a}
+.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.cf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(540deg);opacity:.85}}
+.up{animation:up .5s both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.up{animation:none}.ring circle:nth-child(2){transition:none}}
 </style>
 </head>
 <body>
 <main>
+  <div class="brand"><span class="logo"></span>Combo Lab</div>
   <h1>Food Combo Analyser</h1>
-  <p class="sub">Paste any meal or food pairing. Get a deliciousness score and a nutrition score.</p>
-  <textarea id="in" placeholder="e.g. Jollof rice, fried plantain and grilled chicken"></textarea>
-  <div class="chips" id="chips"></div>
-  <button id="go">Analyse combo</button>
-  <p id="msg" role="alert"></p>
+  <p class="sub">Paste any meal. See how it tastes, how it fuels you, and how it could look on the plate.</p>
+  <section class="glass in">
+    <label class="gl" for="in">What’s on the menu?</label>
+    <textarea id="in" placeholder="e.g. Jollof rice, fried plantain and grilled chicken"></textarea>
+    <div class="gl">Quick picks</div>
+    <div class="chips" id="chips"></div>
+    <div class="gl gls">Side dishes</div>
+    <input id="sides" class="sidein" maxlength="120" placeholder="e.g. moi moi, coleslaw, fried fish">
+    <div class="chips sides" id="sidechips"></div>
+    <div class="gl">Served in</div>
+    <div class="seg" id="seg_style"></div>
+    <div class="gl">Portion size</div>
+    <div class="seg" id="seg_size"></div>
+    <input id="note" maxlength="80" placeholder="Extras: pepper sauce, served hot, extra oil…">
+    <div class="act"><button id="go">Analyse combo</button><button id="clr" type="button">Clear</button></div>
+    <p id="msg" role="alert"></p>
+  </section>
   <div id="out"></div>
-  <p class="fine">Scores come from an AI’s estimates of typical portions. Use them for fun and rough guidance, not as medical or dietary advice.</p>
+  <p class="fine">Scores come from an AI’s estimates of typical portions, and the plate is an illustration, not a photo. Use them for fun and rough guidance, not as medical or dietary advice.</p>
 </main>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
+var NS="http://www.w3.org/2000/svg";
 var EX=["Jollof rice, fried plantain and grilled chicken","Egusi soup with pounded yam","Akara and pap","Beans and dodo with zobo","Indomie with egg and sardine","Yam and garden egg sauce"];
 var GROUPS=["staple","protein","veg_fruit","fat"];
+var COL={staple:"#f2c26b",protein:"#c0683c",veg_fruit:"#58b868",fat:"#eda43a",drink:"#e63946",other:"#8fa39a"};
+var SEG={style:["Plate","Bowl","Takeaway"],size:["Small","Regular","Large"]};
+var S={style:"Plate",size:"Regular"};
 
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function sv(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function cl(x){return Math.max(0,Math.min(10,Number(x)||0))}
 function col(v){return v>=7?"var(--good)":v>=5?"var(--mid)":"var(--bad)"}
 function lab(v){return v>=8?"Excellent":v>=6.5?"Good":v>=5?"Okay":"Needs work"}
 function rng(v,lo,hi,tol){return v>=lo&&v<=hi?1:Math.max(0,1-(v<lo?lo-v:v-hi)/tol)}
 function msg(t){$("msg").textContent=t}
+function hs(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%100003;return h}
+function rnd(x){x=Math.sin(x)*10000;return x-Math.floor(x)}
+function note(){return $("note").value.trim().slice(0,80)}
+function sides(){return $("sides").value.trim().slice(0,120)}
 
+function buildPrompt(t){
+return "You are a food analyst for a Nigerian-friendly meal rating app. The user typed a food combo (one meal or pairing; may be informal or Nigerian). Reply with ONLY a JSON object, no prose, no code fences.\n"+
+"If the text is not food, return {\"error\":\"short reason\"}.\n"+
+"Otherwise return:\n"+
+"{\"title\":\"short cleaned-up name of the combo\",\"items\":[{\"name\":\"\",\"portion\":\"serving size, e.g. 1 cup (200 g)\",\"group\":\"staple|protein|veg_fruit|fat|drink|other\",\"kcal\":0,\"protein_g\":0,\"carbs_g\":0,\"fat_g\":0,\"fibre_g\":0}],\"taste\":{\"sweet\":0,\"salty\":0,\"sour\":0,\"bitter\":0,\"umami\":0,\"spicy\":0,\"rich\":0},\"textures\":[\"up to 4 words such as soft, crunchy, creamy, chewy, juicy, crispy\"],\"flavour\":0,\"flavour_why\":\"\",\"texture\":0,\"texture_why\":\"\",\"harmony\":0,\"harmony_why\":\"\",\"popularity\":0,\"confidence\":\"low|medium|high\",\"higher_if\":\"what would raise the taste score\",\"lower_if\":\"what holds the taste score back\",\"nutrition_note\":\"one sentence on the main nutritional strength or gap\",\"tip\":\"one practical swap or add-on to improve it, using affordable local foods\",\"tip_add\":\"the add-on as a 1-3 word food name that could be added as a side, or empty\",\"micro\":[\"up to 3 vitamins or minerals this meal is notably good for\"],\"fun_fact\":\"one short true fact about one of these foods, or empty if unsure\"}\n"+
+"Rules: flavour, texture and harmony are 0-10 (harmony = how well the foods work together). Taste values are 0-10 intensity. popularity is 0-10: how common or traditional this pairing is. Every *_why is ONE sentence of at most 20 words that names the specific foods and explains why the score is not higher or lower; scores must match the reasons. higher_if and lower_if are one short sentence each. Keep every text field short. Use realistic typical home portions unless the user gave amounts. Scale portions to the serving: Small is about 0.7x, Regular 1x, Large 1.4x a typical portion. Group guide: rice, yam, plantain, bread, pap and noodles are staple; meat, fish, eggs, beans and moi moi are protein; vegetables, leafy greens and fruit are veg_fruit; oil, nuts and avocado are fat. All numbers are estimates per item. Return at most 8 items.\n"+
+"Serving: "+S.style+", "+S.size+" portion"+(note()?", extra details: "+note():"")+"\n"+
+"Food combo: "+t+(sides()?"\nSide dishes (also part of this meal; include each as its own item): "+sides():"");
+}
+function parse(t){var a=t.indexOf("{"),b=t.lastIndexOf("}");return JSON.parse(t.slice(a,b+1))}
+function fail(m){var e=new Error(m);e.user=true;return e}
+
+async function analyse(t){
+  if(window.claude&&window.claude.use){
+    var s=await window.claude.use("sample");
+    if(s){var r=await s(buildPrompt(t),{cache:false});return parse(r.text)}
+  }
+  var res=await fetch("/api/analyse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t,serving:{style:S.style,size:S.size,note:note(),sides:sides()}})});
+  var raw=await res.text(),d;
+  try{d=JSON.parse(raw)}catch(x){throw fail("The server replied with HTTP "+res.status+" instead of data. The function may be missing or may have timed out.")}
+  if(!res.ok)throw fail(d.error||"Something went wrong (HTTP "+res.status+"). Try again.");
+  return d;
+}
+
+var GN={staple:"a carb staple",protein:"protein",veg_fruit:"veg or fruit",fat:"a healthy fat"};
+function pct(a,b){return Math.round(a/b*100)}
 function compute(items){
   var s=function(k){return items.reduce(function(a,i){return a+(Number(i[k])||0)},0)};
   var kcal=s("kcal"),p=s("protein_g"),c=s("carbs_g"),f=s("fat_g"),fi=s("fibre_g"),k=kcal>0?kcal:1;
-  var bal=(rng(p*4/k*100,12,30,15)+rng(c*4/k*100,40,60,25)+rng(f*9/k*100,20,35,20))/3*10;
+  var pe=Math.round(p*4/k*100),ce=Math.round(c*4/k*100),fe=Math.round(f*9/k*100);
+  var bal=(rng(pe,12,30,15)+rng(ce,40,60,25)+rng(fe,20,35,20))/3*10;
   var fib=Math.min(fi/8,1)*10;
-  var n=new Set(items.map(function(i){return i.group}).filter(function(g){return GROUPS.indexOf(g)>-1})).size;
-  var vari=Math.min(n,3)/3*10;
-  var en=rng(kcal,350,850,400)*10;
-  return{kcal:kcal,p:p,c:c,f:f,fi:fi,parts:[["Balance",bal],["Fibre",fib],["Variety",vari],["Energy fit",en]],total:(bal*3+fib*2+vari*3+en)/9};
+  var CORE=["staple","protein","veg_fruit"],have=CORE.filter(function(g){return items.some(function(i){return i.group===g})}),miss=CORE.filter(function(g){return have.indexOf(g)<0});
+  var vari=have.length/3*10,en=rng(kcal,350,850,400)*10;
+  var nm=function(a){return a.map(function(g){return GN[g]}).join(", ")};
+  return{kcal:kcal,p:p,c:c,f:f,fi:fi,total:(bal*3+fib*2+vari*3+en)/9,parts:[
+    ["Balance",bal,"Protein "+pe+"% · Carbs "+ce+"% · Fat "+fe+"% of calories. Healthy ranges are 12–30%, 40–60% and 20–35%."],
+    ["Fibre",fib,Math.round(fi)+" g of fibre against a target of about 8 g per meal ("+Math.min(100,pct(fi,8))+"%)."],
+    ["Variety",vari,"Has "+(have.length?nm(have):"none of the main groups")+(miss.length?". Missing "+nm(miss)+". A balanced meal has a carb staple, protein and veg or fruit.":". Carb, protein and veg or fruit are all covered.")],
+    ["Energy fit",en,Math.round(kcal)+" kcal. A balanced meal is roughly 350–850 kcal."]]};
 }
 
-function bar(name,v){
+function bar(name,v,color){
   var r=el("div","bar");r.appendChild(el("span",null,name));
-  var t=el("div","track"),f=el("div","fill");f.style.width=(v*10)+"%";f.style.background=col(v);t.appendChild(f);
+  var t=el("div","track"),f=el("div","fill"),c=color||col(v);f.style.width=(v*10)+"%";f.style.background=c;f.style.color=c;t.appendChild(f);
   r.appendChild(t);r.appendChild(el("span","bv",v.toFixed(1)));return r;
 }
-function big(title,v){
-  var d=el("div","big");d.appendChild(el("div","bt",title));
-  var n=el("div","num",v.toFixed(1));n.style.color=col(v);n.appendChild(el("small",null,"/10"));
-  d.appendChild(n);d.appendChild(el("div","bl",lab(v)));return d;
+function barx(n,v,why){var w=el("div","bx");w.appendChild(bar(n,v));if(why)w.appendChild(el("p","ev",String(why)));return w}
+function ring(title,v){
+  var w=el("div","ring"),s=sv("svg",{viewBox:"0 0 110 110"}),C=2*Math.PI*46;
+  var a=sv("circle",{cx:55,cy:55,r:46,fill:"none","stroke-width":9},s);a.style.stroke="var(--line)";
+  var p=sv("circle",{cx:55,cy:55,r:46,fill:"none","stroke-width":9,"stroke-linecap":"round","stroke-dasharray":C,"stroke-dashoffset":C,transform:"rotate(-90 55 55)"},s);
+  p.style.stroke=col(v);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){p.style.strokeDashoffset=C*(1-v/10)})});
+  w.appendChild(s);var c=el("div","rc");c.appendChild(el("b",null,v.toFixed(1)));c.appendChild(el("small",null,title));w.appendChild(c);return w;
 }
-function card(h,cls){var c=el("div","card"+(cls?" "+cls:""));c.appendChild(el("h2",null,h));return c}
+function card(h,cls,i){var c=el("div","glass card up"+(cls?" "+cls:""));c.style.setProperty("--i",i||0);if(h)c.appendChild(el("h2",null,h));return c}
 
+function plate(items,style){
+  var svg=sv("svg",{viewBox:"0 0 300 300",role:"img","aria-label":"Illustrative preview of the meal"});
+  var d=sv("defs",{},svg),f=sv("filter",{id:"sh",x:"-20%",y:"-20%",width:"140%",height:"140%"},d);sv("feGaussianBlur",{stdDeviation:6},f);
+  var g=sv("radialGradient",{id:"shine",cx:".3",cy:".25",r:".75"},d);sv("stop",{offset:0,"stop-color":"#fff","stop-opacity":.5},g);sv("stop",{offset:1,"stop-color":"#fff","stop-opacity":0},g);
+  var pack=style==="Takeaway",bowl=style==="Bowl";
+  if(pack){
+    sv("rect",{x:22,y:52,width:256,height:210,rx:28,fill:"#000",opacity:.35,filter:"url(#sh)"},svg);
+    sv("rect",{x:22,y:42,width:256,height:210,rx:28,fill:"#eceff6"},svg);
+    sv("rect",{x:36,y:56,width:228,height:182,rx:18,fill:"#fafbff",stroke:"#d9deea","stroke-width":2},svg);
+    sv("line",{x1:150,y1:62,x2:150,y2:232,stroke:"#d9deea","stroke-width":3},svg);
+  }else{
+    sv("circle",{cx:150,cy:158,r:132,fill:"#000",opacity:.35,filter:"url(#sh)"},svg);
+    sv("circle",{cx:150,cy:150,r:132,fill:bowl?"#d5dded":"#eef1f7"},svg);
+    if(bowl)sv("circle",{cx:150,cy:150,r:118,fill:"#bfcae0"},svg);
+    sv("circle",{cx:150,cy:150,r:104,fill:bowl?"#e9eef8":"#fbfcff",stroke:"#dfe4ee","stroke-width":3},svg);
+  }
+  var foods=items.filter(function(i){return i.group!=="drink"}),drink=items.filter(function(i){return i.group==="drink"})[0];
+  var tot=foods.reduce(function(a,i){return a+(Number(i.kcal)||0)},0)||1,n=foods.length,cap=n>4?40:58;
+  foods.forEach(function(it,i){
+    var seed=hs(String(it.name))+i,share=(Number(it.kcal)||0)/tot,r=Math.max(24,Math.min(cap,24+44*Math.sqrt(share)));
+    var ang=-1.1+i*2*Math.PI/Math.max(n,1),orb=n===1?0:(n>4?64:52);
+    var cx=150+Math.cos(ang)*orb*(pack?1.5:1),cy=150-(pack?0:0)+Math.sin(ang)*orb*(pack?.75:1);
+    var c=COL[it.group]||COL.other,rot=Math.round(rnd(seed)*180);
+    var gr=sv("g",{transform:"rotate("+rot+" "+cx+" "+cy+")"},svg);
+    sv("ellipse",{cx:cx,cy:cy+4,rx:r,ry:r*.8,fill:"#000",opacity:.18},gr);
+    sv("ellipse",{cx:cx,cy:cy,rx:r,ry:r*.82,fill:c},gr);
+    for(var k=0;k<9;k++){var a2=rnd(seed+k)*6.283,ds=rnd(seed+k*3)*r*.7;sv("circle",{cx:cx+Math.cos(a2)*ds,cy:cy+Math.sin(a2)*ds*.8,r:1.8+rnd(seed+k*7)*2.6,fill:k%2?"#fff":"#000",opacity:k%2?.3:.15},gr)}
+    sv("ellipse",{cx:cx,cy:cy,rx:r,ry:r*.82,fill:"url(#shine)"},gr);
+  });
+  if(drink){
+    sv("rect",{x:236,y:196,width:42,height:72,rx:10,fill:"#cfe6ff",opacity:.35,stroke:"#fff","stroke-opacity":.7,"stroke-width":2},svg);
+    sv("rect",{x:240,y:216,width:34,height:48,rx:7,fill:COL.drink,opacity:.9},svg);
+  }
+  return svg;
+}
+
+var last=null,cmpNext=false;
+var DV=[["Calories","kcal",2000," kcal"],["Protein","p",50," g"],["Carbs","c",275," g"],["Fat","f",78," g"],["Fibre","fi",28," g"]];
+function checks(d){
+  var t=d.taste||{},tx=Array.isArray(d.textures)?d.textures:[],o=[],n=function(k){return cl(t[k])},pop=cl(d.popularity);
+  if(n("rich")>=6)o.push(n("sour")<=2?["!","Rich with little acid","Acid (lime, tomato, pickles, a splash of vinegar) cuts through fat and makes each bite feel lighter."]:["✓","Richness is balanced by acid","Sourness cuts through fat, so the meal doesn’t feel heavy."]);
+  o.push(n("sweet")>=3&&n("salty")>=3?["✓","Sweet–salty contrast","Sweet and salty side by side make each taste stand out more."]:["○","No sweet–salty contrast","Pairing sweet with salty, like plantain with stew, often makes a meal more moreish."]);
+  o.push(tx.length>=3?["✓",tx.length+" different textures","Mixed textures keep every bite interesting."]:tx.length<=1?["!","Only one texture","Something crunchy or fresh on the side would add contrast."]:["○","2 textures","A third texture would add more contrast."]);
+  o.push(pop>=7?["✓","Familiar, well-loved pairing","Foods people already love together usually score higher."]:pop<=3?["!","Unusual pairing","Could be a hit or a miss, so taste a little first."]:["○","Moderately common pairing","Not a classic, but not unusual either."]);
+  return o;
+}
+function badge(a,b){return a>=8&&b>=8?"🏆 Perfect plate":a>=8?"🔥 Flavour star":b>=8?"💪 Fuel master":a+b<10?"🌱 Room to grow":"✅ Solid combo"}
+function ch(l,v){var h=el("div","ch");h.appendChild(el("span",null,l));var b=el("b",null,v.toFixed(1)+" / 10");b.style.color=col(v);h.appendChild(b);return h}
+function sec(t){var d=el("details");d.appendChild(el("summary",null,t));return d}
+function chipset(list,def,pre){
+  var wrap=el("div"),row=el("div","scs"),box=el("p","rwhy");
+  function show(i,b){Array.prototype.forEach.call(row.children,function(x){x.classList.toggle("on",x===b)});box.textContent=(i===def&&pre?pre+" ":"")+list[i][0]+": "+(list[i][2]||"No explanation given.")}
+  list.forEach(function(it,i){
+    var b=el("button","sc"),n=el("b",null,it[1].toFixed(1));n.style.color=col(it[1]);b.type="button";b.appendChild(n);b.appendChild(el("small",null,it[0]));
+    b.addEventListener("click",function(){show(i,b)});row.appendChild(b);if(i===def)show(i,b);
+  });
+  wrap.appendChild(row);wrap.appendChild(box);return wrap;
+}
+function pop(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var w=el("div","cf");
+  for(var i=0;i<26;i++){var p=el("i");p.style.left=(Math.random()*100)+"%";p.style.background=i%3?"var(--a1)":"var(--a3)";p.style.animationDelay=(Math.random()*.4)+"s";p.style.setProperty("--x",(Math.random()*80-40)+"px");w.appendChild(p)}
+  document.body.appendChild(w);setTimeout(function(){w.remove()},2800);
+}
+function resetAll(focus){
+  $("in").value="";$("sides").value="";$("note").value="";syncSides();
+  S.style="Plate";S.size="Regular";
+  Object.keys(SEG).forEach(function(k){Array.prototype.forEach.call($("seg_"+k).children,function(x){var on=x.textContent===S[k];x.className=on?"on":"";x.setAttribute("aria-pressed",on)})});
+  $("out").textContent="";msg("");last=null;cmpNext=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(focus)$("in").focus({preventScroll:true});
+}
 function render(d){
   var items=d.items.filter(function(i){return i&&i.name});
-  var m=compute(items);
-  var fl=cl(d.flavour),tx=cl(d.texture),hm=cl(d.harmony),del=(fl+tx+hm)/3;
+  var m=compute(items),fl=cl(d.flavour),tx=cl(d.texture),hm=cl(d.harmony),del=(fl+tx+hm)/3,nu=m.total,ov=(del+nu)/2;
+  var cmp=cmpNext&&last?{t:del-last.t,n:nu-last.n}:null;cmpNext=false;last={t:del,n:nu};
   var out=$("out");out.textContent="";
-  out.appendChild(el("div","title",String(d.title||$("in").value)));
-  var bigs=el("div","bigs");bigs.appendChild(big("Deliciousness",del));bigs.appendChild(big("Nutrition",m.total));out.appendChild(bigs);
+  var t=el("div","title up",String(d.title||$("in").value));out.appendChild(t);
+  out.appendChild(el("span","pill up",S.style+" · "+S.size+" portion"+(sides()?" · Sides: "+sides():"")+(note()?" · "+note():"")));
 
-  var c1=card("Why it tastes this way");
-  c1.appendChild(bar("Flavour",fl));c1.appendChild(bar("Texture",tx));c1.appendChild(bar("Harmony",hm));
-  if(d.delicious_why)c1.appendChild(el("p","why",String(d.delicious_why)));
-  out.appendChild(c1);
+  var hero=el("div","hero"),pc=el("div","glass pcard up");pc.style.setProperty("--i",1);
+  pc.appendChild(plate(items,S.style));
+  var lg=el("div","legend");
+  items.forEach(function(i){var s=el("span");var dot=el("i");dot.style.background=COL[i.group]||COL.other;s.appendChild(dot);s.appendChild(document.createTextNode(String(i.name)));lg.appendChild(s)});
+  pc.appendChild(lg);pc.appendChild(el("div","cap","Illustrative plate preview"));hero.appendChild(pc);
 
-  var c2=card("Nutrition breakdown");
-  c2.appendChild(el("p","macros","≈ "+Math.round(m.kcal)+" kcal · Protein "+Math.round(m.p)+" g · Carbs "+Math.round(m.c)+" g · Fat "+Math.round(m.f)+" g · Fibre "+Math.round(m.fi)+" g"));
-  m.parts.forEach(function(p){c2.appendChild(bar(p[0],p[1]))});
+  var sc=el("div","glass scores up");sc.style.setProperty("--i",2);
+  var rs=el("div","rings");rs.appendChild(ring("Taste",del));rs.appendChild(ring("Nutrition",nu));sc.appendChild(rs);
+  var o=el("div","ov");o.appendChild(document.createTextNode("Overall "+ov.toFixed(1)+" · "));o.appendChild(el("span",null,lab(ov)));sc.appendChild(o);
+  sc.appendChild(el("span","pill",badge(del,nu)));
+  if(cmp){var dl=el("div","delta");dl.appendChild(el("span",null,"After your tweak:"));[["Taste",cmp.t],["Nutrition",cmp.n]].forEach(function(x){var e=el("span",null,x[0]+" "+(x[1]>=0?"▲ +":"▼ ")+x[1].toFixed(1));e.style.color=x[1]>=0?"var(--good)":"var(--bad)";dl.appendChild(e)});sc.appendChild(dl)}
+  hero.appendChild(sc);out.appendChild(hero);
+
+  // ---- Taste: light by default, stats on demand ----
+  var tl=[["Flavour",fl,d.flavour_why],["Texture",tx,d.texture_why],["Harmony",hm,d.harmony_why]],tmax=tl.reduce(function(a,x,i){return x[1]>tl[a][1]?i:a},0);
+  var c1=card("",0,3);c1.appendChild(ch("😋 Taste",del));
+  c1.appendChild(chipset(tl,tmax,"Best part —"));
+  var dt=sec("See the taste stats"),tg=d.taste||{},tt=Array.isArray(d.textures)?d.textures.slice(0,4):[];
+  dt.appendChild(el("p","fm","Taste is the average of Flavour "+fl.toFixed(1)+", Texture "+tx.toFixed(1)+" and Harmony "+hm.toFixed(1)+" = "+del.toFixed(1)+"."));
+  var t1=el("div","tiles");
+  [["Pairing popularity",cl(d.popularity).toFixed(0)+"/10"],["Textures",String(tt.length)],["Heat",cl(tg.spicy).toFixed(0)+"/10"]].forEach(function(x){var q=el("div","tile");q.appendChild(el("b",null,x[1]));q.appendChild(el("small",null,x[0]));t1.appendChild(q)});
+  dt.appendChild(el("div","sh","Taste statistics (AI estimates)"));dt.appendChild(t1);
+  ["sweet","salty","sour","bitter","umami","spicy","rich"].forEach(function(k){dt.appendChild(bar(k.charAt(0).toUpperCase()+k.slice(1),cl(tg[k]),"var(--a2)"))});
+  dt.appendChild(el("div","sh","Flavour-science checks"));
+  checks(d).forEach(function(c){var r=el("div","chk"),ic=el("span","ic",c[0]);ic.style.color=c[0]==="✓"?"var(--good)":c[0]==="!"?"var(--bad)":"var(--mute)";r.appendChild(ic);var bx=el("div");bx.appendChild(el("b",null,c[1]));bx.appendChild(el("small",null,c[2]));r.appendChild(bx);dt.appendChild(r)});
+  if(d.higher_if)dt.appendChild(el("p","why","▲ To score higher: "+d.higher_if));
+  if(d.lower_if)dt.appendChild(el("p","why","▼ Holding it back: "+d.lower_if));
+  dt.appendChild(el("p","fm","AI confidence: "+String(d.confidence||"medium")+". Taste is personal, so this is an informed estimate, not a survey result."));
+  c1.appendChild(dt);out.appendChild(c1);
+
+  // ---- Nutrition: light by default, stats on demand ----
+  var nmin=m.parts.reduce(function(a,x,i){return x[1]<m.parts[a][1]?i:a},0);
+  var c2=card("",0,4);c2.appendChild(ch("💪 Nutrition",nu));
+  var sp=el("div","sp");[["🔥",Math.round(m.kcal)+" kcal"],["💪",Math.round(m.p)+" g protein"],["🌾",Math.round(m.fi)+" g fibre"]].forEach(function(x){sp.appendChild(el("span","stat",x[0]+" "+x[1]))});
+  c2.appendChild(sp);
+  c2.appendChild(chipset(m.parts,nmin,m.parts[nmin][1]<8?"Biggest opportunity —":"Weakest part —"));
   if(d.nutrition_note)c2.appendChild(el("p","why",String(d.nutrition_note)));
-  if(Array.isArray(d.micro)&&d.micro.length){var tg=el("div","tags");d.micro.slice(0,3).forEach(function(x){tg.appendChild(el("span","tag",String(x)))});c2.appendChild(tg)}
-  out.appendChild(c2);
+  var dn=sec("See the nutrition stats");
+  dn.appendChild(el("p","fm","Nutrition = (Balance×3 + Fibre×2 + Variety×3 + Energy fit×1) ÷ 9 = "+nu.toFixed(1)+"."));
+  var t2=el("div","tiles");
+  DV.forEach(function(x){var v=x[1]==="kcal"?m.kcal:m[x[1]],q=el("div","tile");q.appendChild(el("b",null,Math.round(v)+x[3]));q.appendChild(el("small",null,x[0]));var mb=el("div","mini"),u=el("u");u.style.width=Math.min(100,pct(v,x[2]))+"%";mb.appendChild(u);q.appendChild(mb);q.appendChild(el("small",null,pct(v,x[2])+"% of day"));t2.appendChild(q)});
+  dn.appendChild(t2);
+  m.parts.forEach(function(p){dn.appendChild(barx(p[0],p[1],p[2]))});
+  if(Array.isArray(d.micro)&&d.micro.length){var tgs=el("div","tags");d.micro.slice(0,3).forEach(function(x){tgs.appendChild(el("span","tag",String(x)))});dn.appendChild(tgs)}
+  dn.appendChild(el("p","fm","Calories and nutrients are AI estimates for typical portions. “% of day” uses a 2,000 kcal reference diet (FDA Daily Values), so your own needs may be higher or lower."));
+  c2.appendChild(dn);out.appendChild(c2);
 
-  var c3=card("What’s in it");
+  // ---- Plate contents, tucked away ----
+  var c3=card("",0,5),d3=sec("What’s on the plate · "+items.length+" items");
   items.forEach(function(i){
     var r=el("div","row"),l=el("div");l.appendChild(document.createTextNode(String(i.name)));
     if(i.portion)l.appendChild(el("small",null,String(i.portion)));
-    r.appendChild(l);r.appendChild(el("div",null,Math.round(Number(i.kcal)||0)+" kcal"));c3.appendChild(r);
+    r.appendChild(l);r.appendChild(el("div",null,Math.round(Number(i.kcal)||0)+" kcal"));d3.appendChild(r);
   });
-  out.appendChild(c3);
+  c3.appendChild(d3);out.appendChild(c3);
 
-  if(d.tip){var c4=card("Make it better","tip");c4.appendChild(el("div",null,String(d.tip)));out.appendChild(c4)}
-  out.scrollIntoView({behavior:"smooth",block:"start"});
+  if(d.tip){
+    var c4=card("Make it better","tip",6);c4.appendChild(el("div",null,String(d.tip)));
+    var ta=String(d.tip_add||"").trim().slice(0,30);
+    if(ta){var bt=el("button","try","Add “"+ta+"” to sides and re-score");bt.type="button";
+      bt.addEventListener("click",function(){var l=sideList();if(l.map(function(y){return y.toLowerCase()}).indexOf(ta.toLowerCase())<0)l.push(ta);$("sides").value=l.join(", ");syncSides();cmpNext=true;run()});
+      c4.appendChild(bt)}
+    out.appendChild(c4);
+  }
+  if(d.fun_fact)out.appendChild(el("p","factline","💡 Did you know? "+String(d.fun_fact)));
+  var ag=el("button","again","↻ Try another combo");ag.type="button";ag.addEventListener("click",function(){resetAll(true)});out.appendChild(ag);
+  t.scrollIntoView({behavior:"smooth",block:"start"});
+  if(ov>=8||(cmp&&cmp.n>=0.5))pop();
 }
 
 async function run(){
   var t=$("in").value.trim();
   if(!t){$("in").focus();return}
-  var btn=$("go");btn.disabled=true;btn.textContent="Analysing…";msg("");
+  var btn=$("go");btn.disabled=true;var ms=["Tasting…","Counting calories…","Plating up…","Checking the spice…"],mi=0;btn.textContent=ms[0];msg("");var iv=setInterval(function(){mi=(mi+1)%ms.length;btn.textContent=ms[mi]},1400);
   try{
-    var r=await fetch("/api/analyse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})});
-    var d=await r.json();
-    if(!r.ok){msg(d.error||"Something went wrong. Try again.");return}
+    var d=await analyse(t);
     if(d.error){msg("That doesn’t look like food: "+d.error);return}
     if(!Array.isArray(d.items)||!d.items.length)throw new Error("bad");
     render(d);
   }catch(e){
-    msg("Couldn’t reach the server or read the result. Check your connection and try again.");
-  }finally{btn.disabled=false;btn.textContent="Analyse combo"}
+    var c=e&&e.code;
+    msg(e&&e.user?e.message:c==="not_granted"?"Permission was declined. Reload the page to try again.":c==="rate_limited"?"Too many requests. Wait a moment and try again.":"Couldn’t reach the analyser or read the result. Check your connection and try again.");
+  }finally{clearInterval(iv);btn.disabled=false;btn.textContent="Analyse combo"}
 }
 
 EX.forEach(function(x){
   var b=el("button","chip",x);b.type="button";
-  b.addEventListener("click",function(){$("in").value=x;run()});
+  b.addEventListener("click",function(){$("in").value=x});
   $("chips").appendChild(b);
 });
+Object.keys(SEG).forEach(function(k){
+  var box=$("seg_"+k);
+  SEG[k].forEach(function(o){
+    var b=el("button",o===S[k]?"on":"",o);b.type="button";b.setAttribute("aria-pressed",o===S[k]);
+    b.addEventListener("click",function(){
+      S[k]=o;Array.prototype.forEach.call(box.children,function(x){var on=x===b;x.className=on?"on":"";x.setAttribute("aria-pressed",on)});
+    });
+    box.appendChild(b);
+  });
+});
+var SIDES=["Salad","Moi moi","Fried plantain","Boiled egg","Coleslaw","Fried fish","Zobo","Pepper sauce"];
+function sideList(){return $("sides").value.split(",").map(function(x){return x.trim()}).filter(Boolean)}
+function syncSides(){var cur=sideList().map(function(x){return x.toLowerCase()});Array.prototype.forEach.call($("sidechips").children,function(b){b.classList.toggle("on",cur.indexOf(b.textContent.toLowerCase())>-1)})}
+SIDES.forEach(function(x){
+  var b=el("button","chip",x);b.type="button";
+  b.addEventListener("click",function(){
+    var l=sideList(),i=l.map(function(y){return y.toLowerCase()}).indexOf(x.toLowerCase());
+    if(i>-1)l.splice(i,1);else l.push(x);
+    $("sides").value=l.join(", ");syncSides();
+  });
+  $("sidechips").appendChild(b);
+});
+$("sides").addEventListener("input",syncSides);
 $("go").addEventListener("click",run);
+$("clr").addEventListener("click",function(){resetAll(true)});
 })();
 </script>
 </body>
