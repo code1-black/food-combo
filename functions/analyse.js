@@ -1,4 +1,5 @@
 // Netlify Function. Keeps the Gemini API key on the server, never in the browser.
+
 function buildPrompt(t, style, size, extra, sides) {
   return "You are a food analyst for a Nigerian-friendly meal rating app. The user typed a food combo (one meal or pairing; may be informal or Nigerian). Reply with ONLY a JSON object, no prose, no code fences.\n"+
     "If the text is not food, return {\"error\":\"short reason\"}.\n"+
@@ -35,6 +36,10 @@ exports.handler = async function (event) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 50000);
   try {
+    // check if it was slow
+    const startedAt = Date.now();
+    console.log("FOOD COMBO: Starting Gemini request");
+    console.log("FOOD COMBO: Model:", model);
     const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
@@ -44,11 +49,16 @@ exports.handler = async function (event) {
         generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2500, temperature: 0.4 }
       })
     });
+    // check if gemini was responding 
+      console.log( "FOOD COMBO: Gemini responded after", Date.now() - startedAt,"ms");
+      console.log("FOOD COMBO: Gemini HTTP status:", r.status);;
     if (r.status === 429) return reply(429, { error: "The free daily limit has been reached. Try again later." });
     if (!r.ok) {
       console.error("Gemini error", r.status, (await r.text()).slice(0, 300));
       return reply(502, { error: "The AI service returned an error (HTTP " + r.status + "). Check the model name and API key." });
     }
+    // added this check if gemini was responding 
+    console.log("FOOD COMBO: Reading Gemini response");
     const data = await r.json();
     const parts = ((((data.candidates || [])[0] || {}).content || {}).parts) || [];
     const out = parts.map((p) => p.text || "").join("");
