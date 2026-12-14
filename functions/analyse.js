@@ -33,7 +33,7 @@ exports.handler = async function (event) {
 
   // Netlify cuts functions off after about 10 seconds, so stop a little earlier and say so clearly.
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 8500);
+  const timer = setTimeout(() => ctl.abort(), 50000);
   try {
     const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
       method: "POST",
@@ -41,7 +41,7 @@ exports.handler = async function (event) {
       signal: ctl.signal,
       body: JSON.stringify({
         contents: [{ parts: [{ text: buildPrompt(text, style, size, extra, sides) }] }],
-        generationConfig: { responseMimeType: "application/json", maxOutputTokens: 8192 }
+        generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2500, temperature: 0.4 }
       })
     });
     if (r.status === 429) return reply(429, { error: "The free daily limit has been reached. Try again later." });
